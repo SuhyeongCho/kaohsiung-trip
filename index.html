@@ -28,7 +28,7 @@ header{display:flex;flex:none;background:#1b2333;padding:8px 8px 0;gap:4px}heade
 .loc{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px;line-height:1.45}.loc dt{color:#626c7d}.loc dd{margin:0}.over{color:#b3401f}.in{color:#0e5c54}
 textarea{display:block;width:100%;font:inherit;color:inherit;padding:12px;border:1.5px solid #d9dde4;border-radius:10px;margin-bottom:12px;resize:vertical}textarea:focus-visible{outline:2px solid #13796f;outline-offset:1px}
 </style></head><body><div id="app"><header></header><iframe id="map" title="구글지도"></iframe><nav></nav><div id="list"></div></div>
-<script src="trip.js?10"></script><script src="credits.js?6"></script><script>
+<script src="trip.js?11"></script><script src="credits.js?6"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels[0],BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];
@@ -53,7 +53,7 @@ function show(i,keep){cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('ari
   list.querySelectorAll('.day').forEach(b=>b.onclick=()=>show(+b.dataset.d))}
  else{const d=ds[0],m=nums(d),ls=legs(d),air=x=>`<div class="stop"><div class="num s"></div><div class="tx"><b>${x[1]}</b><span>${x[0]}${x[2]?' · '+x[2]:''}</span></div></div>`;let h='';
   (d.before||[]).forEach((x,j,a)=>h+=air(x)+`<div class="leg d">${j===a.length-1?'비행기':''}</div>`);
-  d.stops.forEach(([t,k],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}</b><span>${t}</span></div></button><a class="gm" target="_blank" rel="noopener" href="${j?`https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${G(d.stops[j-1][1])}&destination=${G(k)}`:`https://www.google.com/maps/search/?api=1&query=${G(k)}`}">${img(k)}길찾기</a></div>`});
+  d.stops.forEach(([t,k,,n],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}</b><span>${t}${n?' · '+n:''}</span></div></button><a class="gm" target="_blank" rel="noopener" href="${j?`https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${G(d.stops[j-1][1])}&destination=${G(k)}`:`https://www.google.com/maps/search/?api=1&query=${G(k)}`}">${img(k)}길찾기</a></div>`});
   (d.after||[]).forEach((x,j)=>h+=`<div class="leg d">${j?'비행기':''}</div>`+air(x));
   list.innerHTML=`<div style="--c:${d.color}">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>frame('z=16&q='+G(b.dataset.k)))}
  list.scrollTop=y}
