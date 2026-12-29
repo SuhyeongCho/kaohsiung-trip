@@ -8,7 +8,6 @@ const TRIP = {
     dome:      { name: "미려도역 빛의 돔", google: "美麗島站 高雄捷運", at: [22.63213, 120.30212], photo: "dome" },
     liuhe:     { name: "류허 야시장", google: "六合夜市 高雄", at: [22.632315, 120.299811], photo: "liuhe" },
     ruifeng:   { name: "루이펑 야시장", google: "瑞豐夜市", at: [22.666245, 120.299365], photo: "ruifeng" },
-    weiwuying: { name: "웨이우잉 예술센터", google: "衛武營國家藝術文化中心", at: [22.622919, 120.342397], photo: "weiwuying" },
     sanfeng:   { name: "삼봉궁", google: "三鳳宮 高雄", at: [22.6361306, 120.2940674], photo: "sanfeng" },
     love:      { name: "아이허 유람선", google: "愛之船 國賓站 高雄", at: [22.62555, 120.28842], photo: "love" },
     cijin:     { name: "치진섬", google: "旗津輪渡站", at: [22.61391, 120.26976], photo: "cijin" },
@@ -17,11 +16,11 @@ const TRIP = {
     consulate: { name: "옛 영국영사관", google: "打狗英國領事館官邸", at: [22.61884, 120.26698], photo: "consulate" },
     pier:      { name: "보얼예술특구", google: "駁二藝術特區", at: [22.61953, 120.28162], photo: "pier"},
     bridge:    { name: "대항교", google: "大港橋 高雄", at: [22.61784, 120.28387], photo: "bridge" },
-    buddha:    { name: "불광산 불타기념관", google: "佛光山佛陀紀念館", at: [22.75480, 120.44650], photo: "buddha" },
+    guomao:    { name: "궈마오 아파트", google: "果貿社區 高雄", at: [22.6700416, 120.2879756], photo: "guomao" },
     lotus:     { name: "용호탑", google: "龍虎塔 高雄", at: [22.68051, 120.29238], photo: "lotus" }
   },
   // 「전체」 탭 지도에 그릴 순서
-  map: ["airport","hotel","sanfeng","pier","cijin","buddha","lotus","airport"],
+  map: ["airport","hotel","sanfeng","pier","cijin","lotus","airport"],
   ferry: { city: [22.61989, 120.27001], island: [22.61391, 120.26976] },
   days: [
     { date: "3/4 목", area: "시내 · 삼봉궁 · 야시장", color: "#D9482B",
@@ -31,12 +30,12 @@ const TRIP = {
     { date: "3/5 금", area: "보얼예술특구 · 치진섬 노을", color: "#2F5DA8", walk: true,
       map: ["pier","bridge","consulate","鼓山輪渡站","cijin","lighthouse","church"],
       stops: [["10:00","hotel"], ["10:45","pier"], ["12:00","bridge","도보","이 근처에서 점심"], ["14:00","consulate","경전철 + 도보 약 25분"], ["15:45","cijin","도보 + 배 약 25분"], ["16:00","lighthouse","도보"], ["17:15","church","도보","해변에서 노을 · 저녁은 섬에서"], ["19:30","hotel"]] },
-    { date: "3/6 토", area: "북쪽 · 불광산 · 용호탑 · 야시장", color: "#13796F",
-      map: ["hotel","buddha","lotus","ruifeng"],
-      stops: [["08:45","hotel"], ["10:15","buddha","","점심은 절 안에서"], ["15:00","lotus","버스 약 1시간 · 쭤잉역에서 내려요"], ["18:30","ruifeng","버스 + 지하철 약 30분","저녁은 야시장에서"], ["20:30","hotel"]] },
-    { date: "3/7 일", area: "웨이우잉 · 귀국", color: "#7D4A9C",
-      map: ["hotel","weiwuying","hotel","airport"],
-      stops: [["10:00","hotel","","체크아웃하고 짐 맡기기"], ["10:45","weiwuying"], ["12:30","hotel","","짐 찾고 점심"], ["14:00","airport"]],
+    { date: "3/6 토", area: "북쪽 · 궈마오 · 용호탑 · 야시장", color: "#13796F",
+      map: ["hotel","guomao","lotus","ruifeng"],
+      stops: [["11:00","hotel","","늦은 아침 먹고 출발"], ["12:00","guomao","","둥근 아파트 사진 · 근처에서 점심"], ["14:30","lotus","버스나 택시 약 15분","연지담 호숫가 산책"], ["18:30","ruifeng","버스 + 지하철 약 30분","저녁은 야시장에서"], ["20:30","hotel"]] },
+    { date: "3/7 일", area: "귀국", color: "#7D4A9C",
+      map: ["hotel","airport"],
+      stops: [["12:00","hotel","","체크아웃 · 점심과 기념품"], ["14:00","airport"]],
       after: [["17:00", "가오슝 출발", "트리니티항공 TW672"], ["20:45", "인천 도착"]] }
   ],
   // 지하철역: l 은 노선(R 레드 · O 오렌지, 미려도역에서 갈아타요), n 은 역 번호
@@ -53,14 +52,13 @@ const TRIP = {
     R16: { name: "쭤잉역", at: [22.6873, 120.3075] },
     O1:  { name: "하마싱역", at: [22.62139, 120.27444] },
     O2:  { name: "옌청푸역", at: [22.624155, 120.284077] },
-    O4:  { name: "시의회역", at: [22.628968, 120.294628] },
-    O10: { name: "웨이우잉역", at: [22.6251, 120.3407] }
+    O4:  { name: "시의회역", at: [22.628968, 120.294628] }
   },
   // 호텔에서 오갈 때: 내리는 역, 역에서 더 걸리는 분, 타는 것
   reach: {
     airport: ["R4", 5, "지하철"], dome: ["R10", 0, "지하철"], liuhe: ["R10", 3, "지하철"], love: ["O4", 12, "지하철 + 도보"],
-    cijin: ["O1", 25, "지하철 + 배"], church: ["O1", 50, "도보 + 배 + 지하철"], pier: ["O2", 8, "지하철"], bridge: ["O2", 13, "도보 + 지하철"], buddha: ["R16", 55, "지하철 + 버스"],
-    lotus: ["R15", 20, "버스 + 지하철"], ruifeng: ["R14", 5, "지하철"], weiwuying: ["O10", 5, "지하철"], sanfeng: ["R11", 10, "지하철"]
+    cijin: ["O1", 25, "지하철 + 배"], church: ["O1", 50, "도보 + 배 + 지하철"], pier: ["O2", 8, "지하철"], bridge: ["O2", 13, "도보 + 지하철"], guomao: ["R14", 20, "지하철 + 버스"],
+    lotus: ["R15", 20, "버스 + 지하철"], ruifeng: ["R14", 5, "지하철"], sanfeng: ["R11", 10, "지하철"]
   },
   // 가격: 4인 총액, 트윈룸 2개 · 3박 · 세금 포함 · 무료 취소 (아고다 checked 날짜에 본 값). 순서가 추천순
   checked: "12/29", budget: 1200000,
@@ -89,15 +87,7 @@ const TRIP = {
     { id: "d1", q: "첫날 야시장 다음에는요?", options: [
       { t: "바로 숙소로", d: "비행기 탄 날이라 일찍 쉬어요", photo: "liuhe" },
       { t: "아이허 유람선", d: "강에서 보는 야경. 20분쯤 타요", photo: "love", day: 0,
-        stops: [["13:15","airport"], ["15:00","hotel"], ["17:00","sanfeng"], ["18:15","dome","도보"], ["18:45","liuhe","도보"], ["20:15","love","지하철 + 도보 약 20분"], ["21:15","hotel"]], map: ["airport","hotel","sanfeng","dome","liuhe","love"] } ] },
-    { id: "d3", q: "토요일에 불광산도 갈까요?", options: [
-      { t: "불광산 먼저", d: "큰 불상이 있는 절. 버스로 편도 1시간 반쯤 걸려요", photo: "buddha" },
-      { t: "오전은 쉬기", d: "늦게 일어나 점심 먹고 용호탑으로. 영상들은 거의 이렇게 다녀요", photo: "lotus", day: 2,
-        stops: [["14:00","hotel"], ["15:00","lotus"], ["18:30","ruifeng","버스 + 지하철 약 30분","저녁은 야시장에서"], ["20:30","hotel"]], map: ["hotel","lotus","ruifeng"] } ] },
-    { id: "d4", q: "일요일 공항 가기 전에는요?", options: [
-      { t: "웨이우잉 예술센터", d: "물결 모양 큰 건물과 벽화 마을 산책. 호텔에 짐을 맡기고 다녀와요", photo: "weiwuying" },
-      { t: "천천히 짐 싸기", d: "늦은 아침 먹고 점심 뒤 공항으로", photo: "dome", day: 3,
-        stops: [["13:15","hotel"], ["14:00","airport"]], map: ["hotel","airport"] } ] }
+        stops: [["13:15","airport"], ["15:00","hotel"], ["17:00","sanfeng"], ["18:15","dome","도보"], ["18:45","liuhe","도보"], ["20:15","love","지하철 + 도보 약 20분"], ["21:15","hotel"]], map: ["airport","hotel","sanfeng","dome","liuhe","love"] } ] }
   ],
   todo: ["호텔 예약", "공항에서 교통카드(이카통) 사기", "루이펑 야시장 여는 날 보기(월 · 수 쉼)", "여권 유효기간 6개월 이상인지 보기", "2/26부터 대만 온라인 입국신고"]
 };
