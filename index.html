@@ -28,7 +28,7 @@ header{display:flex;flex:none;background:#1b2333;padding:8px 8px 0;gap:4px}heade
 .loc{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px;line-height:1.45}.loc dt{color:#626c7d}.loc dd{margin:0}.over{color:#b3401f}.in{color:#0e5c54}
 textarea{display:block;width:100%;font:inherit;color:inherit;padding:12px;border:1.5px solid #d9dde4;border-radius:10px;margin-bottom:12px;resize:vertical}textarea:focus-visible{outline:2px solid #13796f;outline-offset:1px}
 </style></head><body><div id="app"><header></header><iframe id="map" title="구글지도"></iframe><nav></nav><div id="list"></div></div>
-<script src="trip.js?9"></script><script src="credits.js?6"></script><script>
+<script src="trip.js?10"></script><script src="credits.js?6"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels[0],BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];

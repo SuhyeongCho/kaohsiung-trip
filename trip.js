@@ -33,7 +33,7 @@ const TRIP = {
       stops: [["10:00","hotel"], ["10:45","pier"], ["12:00","bridge","도보"], ["14:00","consulate","경전철 + 도보 약 25분"], ["15:45","cijin","도보 + 배 약 25분"], ["16:00","lighthouse","도보"], ["17:15","church","도보"], ["19:30","hotel"]] },
     { date: "3/6 토", area: "북쪽 · 용호탑 · 루이펑 야시장", color: "#13796F",
       map: ["hotel","lotus","ruifeng"],
-      stops: [["13:00","hotel"], ["14:00","lotus"], ["17:30","ruifeng","버스 + 지하철 약 30분"], ["19:30","hotel"]] },
+      stops: [["14:00","hotel"], ["15:00","lotus"], ["18:30","ruifeng","버스 + 지하철 약 30분"], ["20:30","hotel"]] },
     { date: "3/7 일", area: "귀국", color: "#7D4A9C",
       map: ["hotel","airport"],
       stops: [["13:15","hotel"], ["14:00","airport"]],
@@ -93,7 +93,7 @@ const TRIP = {
     { id: "d3", q: "토요일 오전에 불광산도 갈까요?", options: [
       { t: "오전은 쉬기", d: "늦게 일어나 점심 먹고 용호탑으로. 영상들은 거의 이렇게 다녀요", photo: "lotus" },
       { t: "불광산 먼저", d: "큰 불상이 있는 절. 버스로 편도 1시간 반쯤이라 하루가 길어져요", photo: "buddha", day: 2,
-        stops: [["08:45","hotel"], ["10:15","buddha"], ["15:00","lotus","버스 약 1시간 · 쭤잉역에서 내려요"], ["18:00","ruifeng","버스 + 지하철 약 30분"], ["20:00","hotel"]], map: ["hotel","buddha","lotus","ruifeng"] } ] },
+        stops: [["08:45","hotel"], ["10:15","buddha"], ["15:00","lotus","버스 약 1시간 · 쭤잉역에서 내려요"], ["18:30","ruifeng","버스 + 지하철 약 30분"], ["20:30","hotel"]], map: ["hotel","buddha","lotus","ruifeng"] } ] },
     { id: "d4", q: "일요일 공항 가기 전에는요?", options: [
       { t: "천천히 짐 싸기", d: "늦은 아침 먹고 점심 뒤 공항으로", photo: "dome" },
       { t: "웨이우잉 예술센터", d: "물결 모양 큰 건물과 벽화 마을 산책. 호텔에 짐을 맡기고 다녀와요", photo: "weiwuying", day: 3,
