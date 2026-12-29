@@ -20,7 +20,7 @@ details{margin-top:28px;font-size:12px;line-height:1.7;color:#626c7d}details a{c
 .pin em{font:700 13px Pretendard,"Apple SD Gothic Neo",sans-serif;color:#1b2333;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 4px #fff;white-space:nowrap}
 @media(min-width:800px){#app{display:grid;grid-template:auto 1fr/420px 1fr}#map{grid-area:1/2/3/3;height:100%}}
 </style></head><body><div id="app"><div id="map"></div><nav></nav><div id="list"></div></div>
-<script src="vendor/leaflet.js"></script><script src="trip.js"></script><script src="routes.js"></script><script src="credits.js"></script><script>
+<script src="vendor/leaflet.js"></script><script src="trip.js?2"></script><script src="routes.js"></script><script src="credits.js"></script><script>
 const P=TRIP.places,F=TRIP.ferry,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport';let cur=0;
 const map=L.map('map',{zoomControl:false,zoomSnap:.25});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(map);
@@ -42,7 +42,7 @@ function show(i,keep){cur=i;g.clearLayers();[...nav.children].forEach((b,j)=>b.s
  ds.forEach(d=>legs(d).forEach(l=>l.p.forEach(([q,dash])=>{L.polyline(q,{color:'#fff',weight:i?9:7}).addTo(g);L.polyline(q,{color:d.color,weight:i?5:4,dashArray:dash?'1 9':null}).addTo(g);(i&&d.near)||q.forEach(x=>pts.push(x))})));
  ds.forEach(d=>{const m=nums(d);d.stops.forEach(([,k])=>{if(i&&d.near&&!base(k))pts.push(P[k].at);if(done[k])return;done[k]=1;const lab=i||few.has(k);if(!i&&!lab)return;
   L.marker(P[k].at,{keyboard:false,interactive:false,zIndexOffset:base(k)?-500:0,icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15-(i&&P[k].shift||[0,0])[0],15-(i&&P[k].shift||[0,0])[1]],html:`<div class="pin ${P[k].left?'L':''} ${base(k)?'h':''}" style="--c:${d.color}"><i>${k==='hotel'?'H':k==='airport'?'✈':i?m[k]:''}</i><em>${!i&&k==='consulate'?'항구':!i&&k==='shennong'?'타이난':P[k].name}</em></div>`})}).addTo(g)})});
- map.invalidateSize();map.fitBounds(pts,{paddingTopLeft:[i?105:40,34],paddingBottomRight:[i?120:110,34],animate:false});
+ map.invalidateSize();map.fitBounds(pts,{paddingTopLeft:[i?105:40,34],paddingBottomRight:[i?95:110,34],animate:false});
  const y=keep?list.scrollTop:0;
  if(!i){list.innerHTML=TRIP.days.map((d,j)=>`<button class="day" data-d="${j+1}" style="--c:${d.color}"><b>${d.date} · ${d.area}</b><div class="ph">${Object.keys(nums(d)).map(k=>`<div>${img(k)}${P[k].name}</div>`).join('')}</div></button>`).join('')+'<details><summary>사진 출처</summary>'+CREDITS.map(c=>`<div><a href="${c.url}">${c.by}</a> ${c.lic}</div>`).join('')+'</details>';
   list.querySelectorAll('.day').forEach(b=>b.onclick=()=>show(+b.dataset.d))}
