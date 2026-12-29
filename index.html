@@ -1,9 +1,9 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>가오슝 3박 4일</title>
 <meta property="og:title" content="가오슝 3박 4일"><meta property="og:description" content="3월 4일 ~ 7일"><meta property="og:image" content="https://suhyeongcho.github.io/kaohsiung-trip/photos/lotus.jpg">
-<link rel="stylesheet" href="vendor/leaflet.css"><style>
-.leaflet-tile-pane{filter:grayscale(.75) brightness(1.08) contrast(.8)}*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1b2333;background:#fff;word-break:keep-all}
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1b2333;background:#fff;word-break:keep-all}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}button:focus-visible{outline:2px solid var(--c,#1b2333);outline-offset:2px}
-#app{display:flex;flex-direction:column;height:100vh;height:100dvh}#map{height:48%;flex:none;background:#d5e8eb;z-index:0}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}#map{height:48%;flex:none;background:#d5e8eb;border:0;width:100%}
 nav{display:flex;flex:none;border-bottom:1px solid #e2e5ea}nav button{flex:1;text-align:center;padding:13px 0 10px;font-size:15px;font-weight:600;color:#626c7d;border-bottom:3px solid transparent;outline-offset:-3px!important;white-space:nowrap}
 nav button[aria-pressed=true]{color:var(--c);border-color:var(--c)}
 #list{overflow:auto;flex:1;padding:18px 16px 36px}
@@ -15,43 +15,35 @@ nav button[aria-pressed=true]{color:var(--c);border-color:var(--c)}
 .day{display:block;width:100%;margin-bottom:22px}.day b{display:block;font-size:17px;color:var(--c);margin-bottom:8px}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}.ph div{min-width:0;font-size:13px;line-height:1.35}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:5px}
 details{margin-top:28px;font-size:12px;line-height:1.7;color:#626c7d}details a{color:inherit}
-.pin{display:flex;align-items:center;gap:4px;width:max-content}.pin.L{flex-direction:row-reverse;transform:translateX(calc(-100% + 30px))}
-.pin i{font:700 14px/24px Pretendard,"Apple SD Gothic Neo",sans-serif;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;text-align:center;border:3px solid #fff;box-shadow:0 1px 4px #0006;flex:none}.pin.h i{background:#1b2333}
-.pin em{font:700 13px Pretendard,"Apple SD Gothic Neo",sans-serif;color:#1b2333;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 4px #fff;white-space:nowrap}
 @media(min-width:800px){#app{display:grid;grid-template:auto 1fr/420px 1fr}#map{grid-area:1/2/3/3;height:100%}}
-</style></head><body><div id="app"><div id="map"></div><nav></nav><div id="list"></div></div>
-<script src="vendor/leaflet.js"></script><script src="trip.js?2"></script><script src="routes.js"></script><script src="credits.js"></script><script>
-const P=TRIP.places,F=TRIP.ferry,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport';let cur=0;
-const map=L.map('map',{zoomControl:false,zoomSnap:.25});
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(map);
-const g=L.layerGroup().addTo(map),key=(a,b)=>a+'>'+b,busy={};
-function car(a,b){const k=key(a,b);if(ROUTES[k])return ROUTES[k];
- if(!busy[k]){busy[k]=1;fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`).then(r=>r.json()).then(d=>{const r=d.routes[0];ROUTES[k]=[r.duration,r.geometry.coordinates.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)])];if(!Object.keys(busy).some(x=>!ROUTES[x]))show(cur,1)}).catch(()=>{})}
- return [null,[a,b]]}
+</style></head><body><div id="app"><iframe id="map" title="구글지도"></iframe><nav></nav><div id="list"></div></div>
+<script src="trip.js?3"></script><script src="routes.js?3"></script><script src="credits.js"></script><script>
+const P=TRIP.places,F=TRIP.ferry,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',busy={};let cur=0;
+const E=encodeURIComponent,G=k=>E(P[k]?P[k].google:k),frame=q=>$('#map').contentWindow.location.replace('https://www.google.com/maps?output=embed&hl=ko&'+q);
+const route=(ks,w)=>frame(`dirflg=${w?'w':'d'}&saddr=${G(ks[0])}&daddr=${ks.slice(1).map(G).join('+to:')}`);
+const dist=(a,b)=>Math.hypot((a[0]-b[0])*111000,(a[1]-b[1])*102500);
+function car(a,b){const k=a+'>'+b;if(ROUTES[k])return ROUTES[k];
+ if(!busy[k]){busy[k]=1;fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=false`).then(r=>r.json()).then(d=>{ROUTES[k]=d.routes[0].duration;show(cur,1)}).catch(()=>{})}return null}
 const five=s=>s==null?'':` 약 ${Math.max(5,Math.ceil(s/300)*5)}분`;
 function leg(a,b,m){const A=P[a].at,B=P[b].at;
- if(m==='도보')return{t:'도보'+five(map.distance(A,B)*1.4),d:1,p:[[[A,B],1]]};
- if(m==='차+배'){const r=car(A,F.city);return{t:`차${five(r[0])} · 배 약 5분`,p:[[r[1],0],[[F.city,F.island,B],1]]}}
- if(m==='도보+배+차'){const r=car(F.city,B);return{t:`도보${five(map.distance(A,F.island)*1.4)} · 배 약 5분 · 차${five(r[0])}`,d:1,p:[[[A,F.island,F.city],1],[r[1],0]]}}
- const r=car(A,B);return{t:'차'+five(r[0]),p:[[r[1],0]]}}
+ if(m==='도보')return{t:'도보'+five(dist(A,B)*1.4),d:1};
+ if(m==='차+배')return{t:`차${five(car(A,F.city))} · 배 약 5분`};
+ if(m==='도보+배+차')return{t:`도보${five(dist(A,F.island)*1.4)} · 배 약 5분 · 차${five(car(F.city,B))}`,d:1};
+ return{t:'차'+five(car(A,B))}}
 const legs=d=>d.stops.slice(1).map((s,i)=>leg(d.stops[i][1],s[1],s[2]));
 const nums=d=>{let n=0,m={};d.stops.forEach(s=>{if(!base(s[1])&&!m[s[1]])m[s[1]]=++n});return m};
 const img=k=>P[k].photo?`<img alt="" src="photos/${P[k].photo}.jpg">`:'';
-function show(i,keep){cur=i;g.clearLayers();[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- const ds=i?[TRIP.days[i-1]]:TRIP.days,pts=[],done={},few=new Set(['hotel','airport','sicao','shennong','buddha','lotus','consulate']);
- ds.forEach(d=>legs(d).forEach(l=>l.p.forEach(([q,dash])=>{L.polyline(q,{color:'#fff',weight:i?9:7}).addTo(g);L.polyline(q,{color:d.color,weight:i?5:4,dashArray:dash?'1 9':null}).addTo(g);(i&&d.near)||q.forEach(x=>pts.push(x))})));
- ds.forEach(d=>{const m=nums(d);d.stops.forEach(([,k])=>{if(i&&d.near&&!base(k))pts.push(P[k].at);if(done[k])return;done[k]=1;const lab=i||few.has(k);if(!i&&!lab)return;
-  L.marker(P[k].at,{keyboard:false,interactive:false,zIndexOffset:base(k)?-500:0,icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15-(i&&P[k].shift||[0,0])[0],15-(i&&P[k].shift||[0,0])[1]],html:`<div class="pin ${P[k].left?'L':''} ${base(k)?'h':''}" style="--c:${d.color}"><i>${k==='hotel'?'H':k==='airport'?'✈':i?m[k]:''}</i><em>${!i&&k==='consulate'?'항구':!i&&k==='shennong'?'타이난':P[k].name}</em></div>`})}).addTo(g)})});
- map.invalidateSize();map.fitBounds(pts,{paddingTopLeft:[i?105:40,34],paddingBottomRight:[i?95:110,34],animate:false});
+function show(i,keep){cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const ds=i?[TRIP.days[i-1]]:TRIP.days;
+ if(!keep)i?route(ds[0].map||ds[0].stops.map(s=>s[1]),ds[0].walk):route(TRIP.map);
  const y=keep?list.scrollTop:0;
  if(!i){list.innerHTML=TRIP.days.map((d,j)=>`<button class="day" data-d="${j+1}" style="--c:${d.color}"><b>${d.date} · ${d.area}</b><div class="ph">${Object.keys(nums(d)).map(k=>`<div>${img(k)}${P[k].name}</div>`).join('')}</div></button>`).join('')+'<details><summary>사진 출처</summary>'+CREDITS.map(c=>`<div><a href="${c.url}">${c.by}</a> ${c.lic}</div>`).join('')+'</details>';
   list.querySelectorAll('.day').forEach(b=>b.onclick=()=>show(+b.dataset.d))}
  else{const d=ds[0],m=nums(d),ls=legs(d),air=x=>`<div class="stop"><div class="num s"></div><div class="tx"><b>${x[1]}</b><span>${x[0]}${x[2]?' · '+x[2]:''}</span></div></div>`;let h='';
   (d.before||[]).forEach((x,j,a)=>h+=air(x)+`<div class="leg d">${j===a.length-1?'비행기':''}</div>`);
-  d.stops.forEach(([t,k],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}</b><span>${t}</span></div></button><a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${P[k].at}">${img(k)}길찾기</a></div>`});
+  d.stops.forEach(([t,k],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}</b><span>${t}</span></div></button><a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${G(k)}">${img(k)}길찾기</a></div>`});
   (d.after||[]).forEach((x,j)=>h+=`<div class="leg d">${j?'비행기':''}</div>`+air(x));
-  list.innerHTML=`<div style="--c:${d.color}">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>map.flyTo(P[b.dataset.k].at,15.5,{duration:.6}))}
+  list.innerHTML=`<div style="--c:${d.color}">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>frame('z=16&q='+G(b.dataset.k)))}
  list.scrollTop=y}
 ['전체',...TRIP.days.map(d=>d.date)].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.style.setProperty('--c',i?TRIP.days[i-1].color:'#1b2333');b.onclick=()=>{history.replaceState(null,'','#'+i);show(i)};nav.append(b)});
-show(Math.min(TRIP.days.length,+location.hash.slice(1)||0));addEventListener('resize',()=>show(cur,1));
+show(Math.min(TRIP.days.length,+location.hash.slice(1)||0));
 </script></body></html>
