@@ -21,22 +21,22 @@ const TRIP = {
     lotus:     { name: "용호탑", google: "龍虎塔 高雄", at: [22.68051, 120.29238], photo: "lotus" }
   },
   // 「전체」 탭 지도에 그릴 순서
-  map: ["airport","hotel","pier","buddha","lotus","airport"],
+  map: ["airport","hotel","sanfeng","pier","cijin","buddha","lotus","airport"],
   ferry: { city: [22.61989, 120.27001], island: [22.61391, 120.26976] },
   days: [
-    { date: "3/4 목", area: "시내 야경 · 야시장", color: "#D9482B",
-      map: ["airport","hotel","dome","liuhe","love"],
+    { date: "3/4 목", area: "시내 · 삼봉궁 · 야시장", color: "#D9482B",
+      map: ["airport","hotel","sanfeng","dome","liuhe"],
       before: [["08:30", "김포공항"], ["11:00", "김포 출발", "제주항공 7C6121"]],
-      stops: [["13:15","airport"], ["15:00","hotel"], ["17:00","dome"], ["17:45","liuhe","도보"], ["19:30","love","지하철 + 도보 약 20분"], ["20:45","hotel"]] },
+      stops: [["13:15","airport"], ["15:00","hotel"], ["17:00","sanfeng"], ["18:15","dome","도보"], ["18:45","liuhe","도보"], ["20:30","hotel"]] },
     { date: "3/5 금", area: "보얼예술특구 · 치진섬 노을", color: "#2F5DA8", walk: true,
       map: ["pier","bridge","consulate","鼓山輪渡站","cijin","lighthouse","church"],
-      stops: [["09:30","hotel"], ["10:15","pier"], ["11:30","bridge","도보"], ["13:45","consulate","경전철 + 도보 약 25분"], ["15:30","cijin","도보 + 배 약 25분"], ["15:50","lighthouse","도보"], ["17:15","church","도보"], ["19:45","hotel"]] },
-    { date: "3/6 토", area: "불광산 · 용호탑 · 야시장", color: "#13796F",
+      stops: [["10:00","hotel"], ["10:45","pier"], ["12:00","bridge","도보"], ["14:00","consulate","경전철 + 도보 약 25분"], ["15:45","cijin","도보 + 배 약 25분"], ["16:00","lighthouse","도보"], ["17:15","church","도보"], ["19:30","hotel"]] },
+    { date: "3/6 토", area: "북쪽 · 불광산 · 용호탑 · 야시장", color: "#13796F",
       map: ["hotel","buddha","lotus","ruifeng"],
-      stops: [["08:45","hotel"], ["10:15","buddha"], ["15:00","lotus","버스 약 1시간"], ["18:00","ruifeng","버스 + 지하철 약 30분"], ["20:00","hotel"]] },
-    { date: "3/7 일", area: "삼봉궁 · 귀국", color: "#7D4A9C",
-      map: ["hotel","sanfeng","hotel","airport"],
-      stops: [["10:00","hotel"], ["10:30","sanfeng"], ["12:30","hotel"], ["14:00","airport"]],
+      stops: [["08:45","hotel"], ["10:15","buddha"], ["15:00","lotus","버스 약 1시간 · 쭤잉역에서 내려요"], ["18:00","ruifeng","버스 + 지하철 약 30분"], ["20:00","hotel"]] },
+    { date: "3/7 일", area: "귀국", color: "#7D4A9C",
+      map: ["hotel","airport"],
+      stops: [["13:15","hotel"], ["14:00","airport"]],
       after: [["17:00", "가오슝 출발", "트리니티항공 TW672"], ["20:45", "인천 도착"]] }
   ],
   // 지하철역: l 은 노선(R 레드 · O 오렌지, 미려도역에서 갈아타요), n 은 역 번호
@@ -58,7 +58,7 @@ const TRIP = {
   },
   // 호텔에서 오갈 때: 내리는 역, 역에서 더 걸리는 분, 타는 것
   reach: {
-    airport: ["R4", 5, "지하철"], dome: ["R10", 0, "지하철"], love: ["O4", 12, "지하철 + 도보"],
+    airport: ["R4", 5, "지하철"], dome: ["R10", 0, "지하철"], liuhe: ["R10", 3, "지하철"], love: ["O4", 12, "지하철 + 도보"],
     cijin: ["O1", 25, "지하철 + 배"], church: ["O1", 50, "도보 + 배 + 지하철"], pier: ["O2", 8, "지하철"], bridge: ["O2", 13, "도보 + 지하철"], buddha: ["R16", 55, "지하철 + 버스"],
     lotus: ["R15", 20, "버스 + 지하철"], ruifeng: ["R14", 5, "지하철"], weiwuying: ["O10", 5, "지하철"], sanfeng: ["R11", 10, "지하철"]
   },
@@ -86,9 +86,13 @@ const TRIP = {
   ],
   // 고를 것: 첫 번째가 추천. day · stops · map 이 있으면 고를 때 그날 일정이 바뀌어요.
   choices: [
+    { id: "d1", q: "첫날 야시장 다음에는요?", options: [
+      { t: "바로 숙소로", d: "비행기 탄 날이라 일찍 쉬어요", photo: "liuhe" },
+      { t: "아이허 유람선", d: "강에서 보는 야경. 20분쯤 타요", photo: "love", day: 0,
+        stops: [["13:15","airport"], ["15:00","hotel"], ["17:00","sanfeng"], ["18:15","dome","도보"], ["18:45","liuhe","도보"], ["20:15","love","지하철 + 도보 약 20분"], ["21:15","hotel"]], map: ["airport","hotel","sanfeng","dome","liuhe","love"] } ] },
     { id: "d4", q: "일요일 공항 가기 전에는요?", options: [
-      { t: "삼봉궁", d: "붉은 등이 가득한 사원. 가오슝역 근처라 가까워요", photo: "sanfeng" },
-      { t: "웨이우잉 예술센터", d: "물결 모양 큰 건물과 벽화 마을 산책", photo: "weiwuying", day: 3,
+      { t: "천천히 짐 싸기", d: "늦은 아침 먹고 점심 뒤 공항으로", photo: "dome" },
+      { t: "웨이우잉 예술센터", d: "물결 모양 큰 건물과 벽화 마을 산책. 호텔에 짐을 맡기고 다녀와요", photo: "weiwuying", day: 3,
         stops: [["10:00","hotel"], ["10:45","weiwuying"], ["12:45","hotel"], ["14:00","airport"]], map: ["hotel","weiwuying","hotel","airport"] } ] }
   ],
   todo: ["호텔 예약", "공항에서 교통카드(이카통) 사기", "루이펑 야시장 여는 날 보기(월 · 수 쉼)", "여권 유효기간 6개월 이상인지 보기", "2/26부터 대만 온라인 입국신고"]
