@@ -23,17 +23,17 @@ const TRIP = {
   map: ["airport","hotel","sanfeng","pier","cijin","lotus","airport"],
   ferry: { city: [22.61989, 120.27001], island: [22.61391, 120.26976] },
   days: [
-    { date: "3/4 목", area: "시내 · 삼봉궁 · 야시장", color: "#D9482B",
+    { date: "3/4 목", area: "시내 · 삼봉궁 · 야시장", color: "#C96442",
       map: ["airport","hotel","sanfeng","dome","liuhe"],
       before: [["08:30", "김포공항"], ["11:00", "김포 출발", "제주항공 7C6121"]],
       stops: [["13:15","airport"], ["15:00","hotel","","짐 풀고 쉬어요"], ["17:00","sanfeng"], ["18:15","dome","도보"], ["18:45","liuhe","도보","저녁은 야시장에서"], ["20:30","hotel"]] },
-    { date: "3/5 금", area: "보얼예술특구 · 치진섬 노을", color: "#2F5DA8", walk: true,
+    { date: "3/5 금", area: "보얼예술특구 · 치진섬 노을", color: "#3D6B8C", walk: true,
       map: ["pier","bridge","consulate","鼓山輪渡站","cijin","lighthouse","church"],
       stops: [["10:00","hotel"], ["10:45","pier"], ["12:00","bridge","도보","이 근처에서 점심"], ["14:00","consulate","경전철 + 도보 약 25분"], ["15:45","cijin","도보 + 배 약 25분"], ["16:00","lighthouse","도보"], ["17:15","church","도보","해변에서 노을 · 저녁은 섬에서"], ["19:30","hotel"]] },
-    { date: "3/6 토", area: "북쪽 · 궈마오 · 용호탑 · 야시장", color: "#13796F",
+    { date: "3/6 토", area: "북쪽 · 궈마오 · 용호탑 · 야시장", color: "#5F7F52",
       map: ["hotel","guomao","lotus","ruifeng"],
       stops: [["11:00","hotel","","늦은 아침 먹고 출발"], ["12:00","guomao","","둥근 아파트 사진 · 근처에서 점심"], ["14:30","lotus","버스나 택시 약 15분","연지담 호숫가 산책"], ["18:30","ruifeng","버스 + 지하철 약 30분","저녁은 야시장에서"], ["20:30","hotel"]] },
-    { date: "3/7 일", area: "귀국", color: "#7D4A9C",
+    { date: "3/7 일", area: "귀국", color: "#8C5E7A",
       map: ["hotel","airport"],
       stops: [["12:00","hotel","","체크아웃 · 점심과 기념품"], ["14:00","airport"]],
       after: [["17:00", "가오슝 출발", "트리니티항공 TW672"], ["20:45", "인천 도착"]] }
@@ -88,12 +88,5 @@ const TRIP = {
     { id: "tai", name: "타이 어반 리조트", star: 5, score: 9.2, price: 2364510, bf: true, room: "50㎡ · 더블침대 2개", cancel: "3/1 전 무료 취소", good: "방이 가장 넓어요. 옥외 수영장이 있어요", bad: "가장 비싸요. 조식을 빼면 1,616,748원이에요",
       google: "承億酒店 TAI Urban Resort 高雄", at: [22.60935, 120.30219], link: "https://www.agoda.com/ko-kr/h34124512/hotel/kaohsiung-tw.html?checkIn=2027-03-04&los=3&rooms=2&adults=4&children=0&currency=KRW" }
   ],
-  // 고를 것: 첫 번째가 추천. day · stops · map 이 있으면 고를 때 그날 일정이 바뀌어요.
-  choices: [
-    { id: "d1", q: "첫날 야시장 다음에는요?", options: [
-      { t: "바로 숙소로", d: "비행기 탄 날이라 일찍 쉬어요", photo: "liuhe" },
-      { t: "아이허 유람선", d: "강에서 보는 야경. 20분쯤 타요", photo: "love", day: 0,
-        stops: [["13:15","airport"], ["15:00","hotel"], ["17:00","sanfeng"], ["18:15","dome","도보"], ["18:45","liuhe","도보"], ["20:15","love","지하철 + 도보 약 20분"], ["21:15","hotel"]], map: ["airport","hotel","sanfeng","dome","liuhe","love"] } ] }
-  ],
-  todo: ["호텔 예약", "공항에서 교통카드(이카통) 사기", "루이펑 야시장 여는 날 보기(월 · 수 쉼)", "여권 유효기간 6개월 이상인지 보기", "2/26부터 대만 온라인 입국신고"]
+  choices: []
 };
