@@ -34,7 +34,7 @@ textarea{display:block;width:100%;font:inherit;color:inherit;padding:14px;border
 .pin.l{flex-direction:row-reverse;transform:translate(-100%,-50%)}.pin.l i{margin-left:0;margin-right:-14px}
 .pin span{font-size:13px;font-weight:700;color:var(--ink);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
 </style></head><body><div id="app"><div id="ttl">가오슝 가족 여행<span>3월 4일 – 7일 · 3박 4일</span></div><header></header><div id="map"></div><nav></nav><div id="list"></div></div>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?20"></script><script src="credits.js?7"></script><script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?21"></script><script src="credits.js?7"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels[0],BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];
@@ -47,8 +47,8 @@ const Pin=GM&&class extends GM.OverlayView{constructor(at,html,fn){super();this.
  onAdd(){this.getPanes().overlayMouseTarget.append(this.el)}draw(){const p=this.getProjection().fromLatLngToDivPixel(this.at);this.el.style.left=p.x+'px';this.el.style.top=p.y+'px'}onRemove(){this.el.remove()}};
 const pin=(at,n,name,cls,fn)=>GM&&new Pin(at,`<div class="pin ${cls||''}"><i>${n||''}</i>${name?`<span>${name}</span>`:''}</div>`,fn);
 const fit=pts=>{if(!GM)return;if(pts.length<2){M.setCenter(ll(pts[0]));M.setZoom(15);return}const b=new GM.LatLngBounds();pts.forEach(p=>b.extend(ll(p)));M.fitBounds(b,{top:30,bottom:30,left:70,right:90});GM.event.addListenerOnce(M,'idle',()=>M.getZoom()>15&&M.setZoom(15))};
-// 하루 지도: 일정 번호와 같은 번호 핀. 오른쪽 가까이에 다른 핀이 있으면 이름을 왼쪽에 쓴다. 호텔 · 공항은 들를 곳이 둘 이상이면 화면 맞춤에서 뺀다
-function drawDay(d){clear();const m=nums(d),ks=[...new Set(d.stops.map(s=>s[1]))],c=ks.filter(k=>!base(k)),v=c.length>1?c:ks;
+// 하루 지도: 일정 번호와 같은 번호 핀, 들르는 순서는 점선 화살표(길을 따라가지 않는 직선). 오른쪽 가까이에 다른 핀이 있으면 이름을 왼쪽에 쓴다. 호텔 · 공항은 들를 곳이 둘 이상이면 화면 맞춤에서 뺀다
+function drawDay(d){clear();if(GM)d.stops.slice(1).forEach((s,j)=>{const a=d.stops[j][1],b=s[1];if(a!==b)pins.push(new GM.Polyline({map:M,path:[ll(P[a].at),ll(P[b].at)],strokeOpacity:0,clickable:false,icons:[{icon:{path:'M 0,-1 0,1',strokeColor:'#2456E6',strokeOpacity:.75,scale:2.5},offset:'0',repeat:'11px'},{icon:{path:GM.SymbolPath.FORWARD_CLOSED_ARROW,strokeColor:'#2456E6',fillColor:'#2456E6',fillOpacity:1,strokeOpacity:1,scale:3},offset:'55%'}]}))});const m=nums(d),ks=[...new Set(d.stops.map(s=>s[1]))],c=ks.filter(k=>!base(k)),v=c.length>1?c:ks;
  ks.forEach(k=>{const a=P[k].at,l=v.some(j=>j!==k&&P[j].at[1]>a[1]&&P[j].at[1]-a[1]<.012&&Math.abs(P[j].at[0]-a[0])<.0025);
   pin(a,m[k],P[k].name,(m[k]?'':'s')+(l?' l':''),()=>{pick(k);const b=list.querySelector(`.go[data-k="${k}"]`);b&&b.scrollIntoView({block:'center',behavior:'smooth'})})});fit(v.map(k=>P[k].at))}
 const pick=k=>list.querySelectorAll('.go').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
