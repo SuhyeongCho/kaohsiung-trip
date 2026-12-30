@@ -28,15 +28,29 @@ details{margin-top:28px;font-size:12px;line-height:1.7;color:var(--mute)}details
 .loc{margin:0 0 12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px;line-height:1.5}.loc dt{color:var(--mute)}.loc dd{margin:0}.over{color:#C4372B}.in{color:var(--ok)}
 textarea{display:block;width:100%;font:inherit;color:inherit;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;resize:vertical;background:var(--card)}textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 @media(min-width:800px){#app{display:grid;grid-template:auto auto auto 1fr/440px 1fr}#map{grid-area:1/2/5/3;height:calc(100% - 24px);width:calc(100% - 12px);margin:12px 12px 12px 0}#app.nomap{display:flex}#app.nomap #list>*{max-width:640px}}
-#map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}#map.r iframe{top:-104px;height:calc(100% + 104px)}#map.p iframe{top:-200px;height:calc(100% + 200px)}
-</style></head><body><div id="app"><div id="ttl">가오슝 가족 여행<span>3월 4일 – 7일 · 3박 4일</span></div><header></header><div id="map"><iframe title="구글지도"></iframe></div><nav></nav><div id="list"></div></div>
-<script src="trip.js?19"></script><script src="credits.js?7"></script><script>
+.pin{position:absolute;display:flex;align-items:center;gap:5px;transform:translateY(-50%);white-space:nowrap;cursor:pointer}
+.pin i{box-sizing:border-box;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/1 inherit;font-style:normal;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);flex:none}
+.pin.s i{width:18px;height:18px;margin-left:-9px;background:#fff;border:5px solid var(--ink)}.pin.o i{width:14px;height:14px;margin-left:-7px;background:#8A93A3}
+.pin.l{flex-direction:row-reverse;transform:translate(-100%,-50%)}.pin.l i{margin-left:0;margin-right:-14px}
+.pin span{font-size:13px;font-weight:700;color:var(--ink);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
+</style></head><body><div id="app"><div id="ttl">가오슝 가족 여행<span>3월 4일 – 7일 · 3박 4일</span></div><header></header><div id="map"></div><nav></nav><div id="list"></div></div>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?20"></script><script src="credits.js?7"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels[0],BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];
 function apply(){Object.assign(P.hotel,{google:hotel().google,at:hotel().at});TRIP.days.forEach((d,i)=>Object.assign(d,BASE[i]));TRIP.choices.forEach(c=>{const o=opt(c);if(o.stops)Object.assign(TRIP.days[o.day],{stops:o.stops,map:o.map})})}apply();
-const E=encodeURIComponent,G=k=>E(P[k]?P[k].google:k),frame=(c,q)=>{$('#map').className=c;$('#map iframe').contentWindow.location.replace('https://www.google.com/maps?output=embed&hl=ko&'+q)};
-const route=(ks,w)=>frame('r',`dirflg=${w?'w':'d'}&saddr=${G(ks[0])}&daddr=${ks.slice(1).map(G).join('+to:')}`);
+const E=encodeURIComponent,G=k=>E(P[k]?P[k].google:k),GM=window.google&&google.maps,ll=a=>({lat:a[0],lng:a[1]});window.gm_authFailure=()=>{$('#map').style.display='none'};if(!GM)$('#map').style.display='none';
+const M=GM&&new GM.Map($('#map'),{center:ll(P.hotel.at),zoom:13,disableDefaultUI:true,gestureHandling:'greedy',clickableIcons:false,maxZoom:18,styles:[{featureType:'poi',stylers:[{visibility:'off'}]},{featureType:'poi.park',stylers:[{visibility:'on'}]}]});
+let pins=[];const clear=()=>{pins.forEach(p=>p.setMap(null));pins=[]};
+// 지도 위에 번호 동그라미 + 한글 이름을 직접 그린다
+const Pin=GM&&class extends GM.OverlayView{constructor(at,html,fn){super();this.at=new GM.LatLng(at[0],at[1]);this.el=document.createElement('div');this.el.style.position='absolute';this.el.innerHTML=html;if(fn)this.el.onclick=fn;this.setMap(M);pins.push(this)}
+ onAdd(){this.getPanes().overlayMouseTarget.append(this.el)}draw(){const p=this.getProjection().fromLatLngToDivPixel(this.at);this.el.style.left=p.x+'px';this.el.style.top=p.y+'px'}onRemove(){this.el.remove()}};
+const pin=(at,n,name,cls,fn)=>GM&&new Pin(at,`<div class="pin ${cls||''}"><i>${n||''}</i>${name?`<span>${name}</span>`:''}</div>`,fn);
+const fit=pts=>{if(!GM)return;if(pts.length<2){M.setCenter(ll(pts[0]));M.setZoom(15);return}const b=new GM.LatLngBounds();pts.forEach(p=>b.extend(ll(p)));M.fitBounds(b,{top:30,bottom:30,left:70,right:90});GM.event.addListenerOnce(M,'idle',()=>M.getZoom()>15&&M.setZoom(15))};
+// 하루 지도: 일정 번호와 같은 번호 핀. 오른쪽 가까이에 다른 핀이 있으면 이름을 왼쪽에 쓴다. 호텔 · 공항은 들를 곳이 둘 이상이면 화면 맞춤에서 뺀다
+function drawDay(d){clear();const m=nums(d),ks=[...new Set(d.stops.map(s=>s[1]))],c=ks.filter(k=>!base(k)),v=c.length>1?c:ks;
+ ks.forEach(k=>{const a=P[k].at,l=v.some(j=>j!==k&&P[j].at[1]>a[1]&&P[j].at[1]-a[1]<.012&&Math.abs(P[j].at[0]-a[0])<.0025);
+  pin(a,m[k],P[k].name,(m[k]?'':'s')+(l?' l':''),()=>{pick(k);const b=list.querySelector(`.go[data-k="${k}"]`);b&&b.scrollIntoView({block:'center',behavior:'smooth'})})});fit(v.map(k=>P[k].at))}
 const pick=k=>list.querySelectorAll('.go').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
 const dist=(a,b)=>Math.hypot((a[0]-b[0])*111000,(a[1]-b[1])*102500),r5=m=>Math.max(5,Math.ceil(m/5)*5);
 // 대중교통 어림: 가까운 역까지 걷기 + 기다림 4분 + 역 하나에 2.5분 + 갈아타면 6분 + 내려서 더 가는 시간
@@ -58,12 +72,12 @@ function show(i,keep){cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('ari
   (d.before||[]).forEach((x,j,a)=>h+=air(x)+`<div class="leg d">${j===a.length-1?'비행기':''}</div>`);
   d.stops.forEach(([t,k,,n],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}</b><span>${t}${n?' · '+n:''}</span></div></button><a class="gm" target="_blank" rel="noopener" href="${j?`https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${G(d.stops[j-1][1])}&destination=${G(k)}`:`https://www.google.com/maps/search/?api=1&query=${G(k)}`}">${img(k)}길찾기</a></div>`});
   (d.after||[]).forEach((x,j)=>h+=`<div class="leg d">${j?'비행기':''}</div>`+air(x));
-  list.innerHTML=`<div style="--c:var(--acc)">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{pick(b.dataset.k);frame('p','z=16&q='+P[b.dataset.k].at.join())});if(!keep)route(d.map||d.stops.map(s=>s[1]),d.walk)}
+  list.innerHTML=`<div style="--c:var(--acc)">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{pick(b.dataset.k);if(GM){M.panTo(ll(P[b.dataset.k].at));M.setZoom(16)}});if(!keep)drawDay(d)}
  list.scrollTop=y}
 ['전체',...TRIP.days.map(d=>d.date)].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.style.setProperty('--c','var(--acc)');b.onclick=()=>{history.replaceState(null,'','#'+i);show(i)};nav.append(b)});
 
 const hm=m=>{m=r5(m);return (m>=60?Math.floor(m/60)+'시간 ':'')+(m%60?m%60+'분':'')};
-function hotels(){frame('p','z=14&q='+E(hotel().google));const by=S.sort||'rec',hs=[...TRIP.hotels];if(by==='price')hs.sort((a,b)=>a.price-b.price);if(by==='move')hs.sort((a,b)=>total(a)-total(b));
+function hotels(){clear();TRIP.hotels.forEach(x=>x===hotel()||pin(x.at,'','','o'));pin(hotel().at,'',hotel().name,'s');if(GM){M.setCenter(ll(hotel().at));M.setZoom(14)}const by=S.sort||'rec',hs=[...TRIP.hotels];if(by==='price')hs.sort((a,b)=>a.price-b.price);if(by==='move')hs.sort((a,b)=>total(a)-total(b));
  list.innerHTML=`<h2>4인 3박 총액 (트윈룸 2개)</h2><p class="note">세금 포함, 아고다 ${TRIP.checked} 기준. 예산 ${TRIP.budget/10000}만원.<br>이동은 일정대로 다닐 때 나흘 동안 호텔을 오가는 시간이에요(지하철 · 버스, 어림).</p><div class="seg">${[['rec','추천순'],['price','싼 순'],['move','이동 짧은 순']].map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===by}">${n}</button>`).join('')}</div>`+hs.map(x=>{const k=near(x.at)[0],over=x.price-TRIP.budget;return `<div class="card ${x===hotel()?'on':''}"><h3>${x.name}</h3><div class="meta">${x.star}성급 · 평점 ${x.score} · ${x.room}</div><div class="price">${x.price.toLocaleString('ko-KR')}원<small>${x.bf?'조식 포함':'조식 없음'} · <span class="${over>0?'over':'in'}">${over>0?`예산보다 ${Math.max(1,Math.round(over/10000))}만원 넘어요`:'예산 안'}</span></small></div><dl class="loc"><dt>역</dt><dd>${ST[k].name} 도보 ${walk(x.at)}분</dd><dt>공항</dt><dd>지하철 약 ${r5(go1(x.at,'airport').min)}분 · ${k[0]==='R'?'갈아타지 않아요':'한 번 갈아타요'}</dd><dt>이동</dt><dd>나흘 동안 약 ${hm(total(x))}</dd></dl><p>${x.good}</p><p class="bad">${x.bad}</p><p class="bad">${x.cancel}</p><div class="row"><button class="btn ${x===hotel()?'p':''}" data-h="${x.id}">${x===hotel()?(S.hotel?'고른 호텔':'추천 호텔'):'이 호텔 고르기'}</button><a class="btn" target="_blank" rel="noopener" href="${x.link}">사진 · 예약</a></div></div>`}).join('');
  list.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.sort=b.dataset.s;save();hotels();list.scrollTop=0});
  list.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{S.hotel=b.dataset.h;save();apply();const y=list.scrollTop;hotels();list.scrollTop=y})}
