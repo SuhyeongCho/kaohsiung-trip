@@ -14,7 +14,7 @@ nav button[aria-pressed=true]{color:#fff;background:var(--c);border-color:var(--
 .stop{display:flex;align-items:center;gap:14px;width:100%;min-height:40px}
 .num{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center;flex:none}.num.s{background:var(--card);border:2px solid var(--c);width:14px;height:14px;margin:0 6px}
 .tx{flex:1;min-width:0}.tx b{display:block;font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.01em}.tx span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
-.stop img{width:104px;height:78px;object-fit:cover;border-radius:12px;flex:none}
+.go.sel b{color:var(--acc)}.stop img{width:104px;height:78px;object-fit:cover;border-radius:12px;flex:none}
 .go{display:flex;align-items:center;gap:14px;flex:1;min-width:0}.gm{color:var(--mute);font-size:12.5px;text-align:center;flex:none;text-underline-offset:3px;text-decoration-color:var(--line)}.gm img{display:block;margin-bottom:4px}
 .leg{margin-left:12px;border-left:2px solid var(--line);padding:10px 0 10px 27px;color:var(--mute);font-size:13.5px;min-height:22px}.leg.d{border-left-style:dotted}
 .day{display:block;width:100%;margin-bottom:28px}.day b{display:block;font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}.day b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:2px}
@@ -30,13 +30,14 @@ textarea{display:block;width:100%;font:inherit;color:inherit;padding:14px;border
 @media(min-width:800px){#app{display:grid;grid-template:auto auto auto 1fr/440px 1fr}#map{grid-area:1/2/5/3;height:calc(100% - 24px);width:calc(100% - 12px);margin:12px 12px 12px 0}#app.nomap{display:flex}#app.nomap #list>*{max-width:640px}}
 #map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}#map.r iframe{top:-104px;height:calc(100% + 104px)}#map.p iframe{top:-200px;height:calc(100% + 200px)}
 </style></head><body><div id="app"><div id="ttl">가오슝 가족 여행<span>3월 4일 – 7일 · 3박 4일</span></div><header></header><div id="map"><iframe title="구글지도"></iframe></div><nav></nav><div id="list"></div></div>
-<script src="trip.js?16"></script><script src="credits.js?7"></script><script>
+<script src="trip.js?17"></script><script src="credits.js?7"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels[0],BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];
 function apply(){Object.assign(P.hotel,{google:hotel().google,at:hotel().at});TRIP.days.forEach((d,i)=>Object.assign(d,BASE[i]));TRIP.choices.forEach(c=>{const o=opt(c);if(o.stops)Object.assign(TRIP.days[o.day],{stops:o.stops,map:o.map})})}apply();
 const E=encodeURIComponent,G=k=>E(P[k]?P[k].google:k),frame=q=>$('#map iframe').contentWindow.location.replace('https://www.google.com/maps?output=embed&hl=ko&'+q);
-const route=(ks,w)=>frame(`dirflg=${w?'w':'d'}&saddr=${G(ks[0])}&daddr=${ks.slice(1).map(G).join('+to:')}`);
+// 지도에는 한 번에 한 곳만 보여 준다(경로 선은 복잡하다는 의견)
+const spot=(k,z)=>{$('#map').className='p';frame(`z=${z||15}&q=`+P[k].at.join());list.querySelectorAll('.go').forEach(b=>b.classList.toggle('sel',b.dataset.k===k))};
 const dist=(a,b)=>Math.hypot((a[0]-b[0])*111000,(a[1]-b[1])*102500),r5=m=>Math.max(5,Math.ceil(m/5)*5);
 // 대중교통 어림: 가까운 역까지 걷기 + 기다림 4분 + 역 하나에 2.5분 + 갈아타면 6분 + 내려서 더 가는 시간
 const near=at=>Object.keys(ST).map(k=>[k,dist(at,ST[k].at)]).sort((a,b)=>a[1]-b[1])[0],walk=at=>Math.round(near(at)[1]*1.4/75);
@@ -49,7 +50,7 @@ const legs=d=>d.stops.slice(1).map((s,i)=>leg(d.stops[i][1],s[1],s[2]));
 const nums=d=>{let n=0,m={};d.stops.forEach(s=>{if(!base(s[1])&&!m[s[1]])m[s[1]]=++n});return m};
 const img=k=>P[k].photo?`<img alt="" src="photos/${P[k].photo}.jpg">`:'';
 function show(i,keep){cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const ds=i?[TRIP.days[i-1]]:TRIP.days;
- if(!keep){$('#map').className='r';i?route(ds[0].map||ds[0].stops.map(s=>s[1]),ds[0].walk):route(TRIP.map.filter(k=>base(k)||TRIP.days.some(d=>d.stops.some(s=>s[1]===k))))}
+ if(!keep&&!i)spot('hotel',12);
  const y=keep?list.scrollTop:0;
  if(!i){list.innerHTML=TRIP.days.map((d,j)=>`<button class="day" data-d="${j+1}" style="--c:var(--acc)"><b>${d.date} · ${d.area}</b><div class="ph">${Object.keys(nums(d)).map(k=>`<div>${img(k)}${P[k].name}</div>`).join('')}</div></button>`).join('')+'<details><summary>사진 출처</summary>'+CREDITS.map(c=>`<div><a href="${c.url}">${c.by}</a> ${c.lic}</div>`).join('')+'</details>';
   list.querySelectorAll('.day').forEach(b=>b.onclick=()=>show(+b.dataset.d))}
@@ -57,7 +58,7 @@ function show(i,keep){cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('ari
   (d.before||[]).forEach((x,j,a)=>h+=air(x)+`<div class="leg d">${j===a.length-1?'비행기':''}</div>`);
   d.stops.forEach(([t,k,,n],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}</b><span>${t}${n?' · '+n:''}</span></div></button><a class="gm" target="_blank" rel="noopener" href="${j?`https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${G(d.stops[j-1][1])}&destination=${G(k)}`:`https://www.google.com/maps/search/?api=1&query=${G(k)}`}">${img(k)}길찾기</a></div>`});
   (d.after||[]).forEach((x,j)=>h+=`<div class="leg d">${j?'비행기':''}</div>`+air(x));
-  list.innerHTML=`<div style="--c:var(--acc)">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('#map').className='p';frame('z=16&q='+G(b.dataset.k))})}
+  list.innerHTML=`<div style="--c:var(--acc)">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>spot(b.dataset.k));if(!keep)spot(Object.keys(m)[0]||'hotel')}
  list.scrollTop=y}
 ['전체',...TRIP.days.map(d=>d.date)].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.style.setProperty('--c','var(--acc)');b.onclick=()=>{history.replaceState(null,'','#'+i);show(i)};nav.append(b)});
 
