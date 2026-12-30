@@ -34,7 +34,7 @@ textarea{display:block;width:100%;font:inherit;color:inherit;padding:14px;border
 .pin.l{flex-direction:row-reverse;transform:translate(-100%,-50%)}.pin.l i{margin-left:0;margin-right:-14px}
 .pin span{font-size:13px;font-weight:700;color:var(--ink);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
 </style></head><body><div id="app"><div id="ttl">가오슝 가족 여행<span>3월 4일 – 7일 · 3박 4일</span></div><header></header><div id="map"></div><nav></nav><div id="list"></div></div>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?23"></script><script src="credits.js?7"></script><script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?24"></script><script src="credits.js?7"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels.find(x=>x.id===TRIP.draft)||TRIP.hotels[0],draft=()=>hotel().id===TRIP.draft,BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];
@@ -58,7 +58,7 @@ const near=at=>Object.keys(ST).map(k=>[k,dist(at,ST[k].at)]).sort((a,b)=>a[1]-b[
 const ride=(a,b)=>{if(a===b)return 0;const x=k=>Math.abs(k.slice(1)-(k[0]==='R'?10:5));return 4+(a[0]===b[0]?Math.abs(a.slice(1)-b.slice(1))*2.5:(x(a)+x(b))*2.5+6)};
 const go1=(at,o)=>{const r=TRIP.reach[o],k=near(at)[0];return{k,to:r[0],how:r[2],min:walk(at)+ride(k,r[0])+r[1]}};
 function leg(a,b,m){if(m==='도보')return{t:'도보 약 '+r5(dist(P[a].at,P[b].at)*1.4/60)+'분',d:1};if(m)return{t:m};
- const back=b==='hotel',x=go1(P.hotel.at,back?a:b),s=[ST[x.k].name,ST[x.to].name];return{t:`${x.how} 약 ${r5(x.min)}분`+(x.k===x.to?'':` · ${back?s[1]+' → '+s[0]:s[0]+' → '+s[1]}`)}}
+ const back=b==='hotel',o=back?a:b,x=go1(P.hotel.at,o),s=[ST[x.k].name,ST[x.to].name],w=dist(P.hotel.at,P[o].at)*1.4/60;if(w<=20)return{t:'도보 약 '+r5(w)+'분',d:1};return{t:`${x.how} 약 ${r5(x.min)}분`+(x.k===x.to?'':` · ${back?s[1]+' → '+s[0]:s[0]+' → '+s[1]}`)}}
 const total=h=>BASE.reduce((n,d)=>n+d.stops.reduce((m,s,i)=>m+(i&&!s[2]?go1(h.at,s[1]==='hotel'?d.stops[i-1][1]:s[1]).min:0),0),0);
 const legs=d=>d.stops.slice(1).map((s,i)=>leg(d.stops[i][1],s[1],s[2]));
 const nums=d=>{let n=0,m={};d.stops.forEach(s=>{if(!base(s[1])&&!m[s[1]])m[s[1]]=++n});return m};
