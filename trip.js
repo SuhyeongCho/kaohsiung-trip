@@ -61,7 +61,7 @@ const TRIP = {
     lotus: ["R15", 20, "버스 + 지하철"], ruifeng: ["R14", 5, "지하철"], sanfeng: ["R11", 10, "지하철"]
   },
   // 가격: 4인 총액, 트윈룸 2개 · 3박 · 세금 포함 · 무료 취소 (아고다 checked 날짜에 본 값). 순서가 추천순
-  checked: "12/29", budget: 1200000,
+  checked: "12/29", budget: 1200000, draft: "watermark", // 가안: 엄마가 고른 호텔
   hotels: [
     { id: "la", name: "라 호텔 베이스볼", star: 3, score: 8.9, price: 1252350, bf: true, room: "23㎡ · 싱글침대 2개", cancel: "3/3 전 무료 취소", good: "미려도역 바로 옆이라 어디든 가기 쉽고 류허 야시장도 걸어서 가요. 3성급인데 평점이 높아요", bad: "야구를 주제로 꾸민 작은 호텔이에요. 수영장 같은 시설은 없어요",
       google: "南華路136號 高雄 新興區", at: [22.633272, 120.3029438], link: "https://www.agoda.com/ko-kr/la-hotel-baseball-theme-hall/hotel/kaohsiung-tw.html?checkIn=2027-03-04&los=3&rooms=2&adults=4&children=0&currency=KRW" },
