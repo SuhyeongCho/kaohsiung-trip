@@ -1,40 +1,41 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>가오슝 3박 4일</title>
 <meta property="og:title" content="가오슝 3박 4일"><meta property="og:description" content="3월 4일 ~ 7일"><meta property="og:image" content="https://suhyeongcho.github.io/kaohsiung-trip/photos/lotus.jpg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap"><style>
-:root{--bg:#FAF9F5;--card:#fff;--ink:#1F1E1D;--mute:#73726C;--line:#E6E3D8;--acc:#C96442;--acc-bg:#F5E6DE;--ok:#5B7A3A;--serif:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,Georgia,serif}
-*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#14171F;--mute:#667085;--line:#E7EAF0;--acc:#2F62E0;--ok:#2E7D4F}
+*{box-sizing:border-box}body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh}
-#ttl{flex:none;padding:14px 20px 2px;font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.01em}#ttl span{font-family:Pretendard,-apple-system,sans-serif;font-size:13px;font-weight:400;color:var(--mute);margin-left:8px;letter-spacing:0}
+#ttl{flex:none;padding:14px 20px 2px;font-size:20px;font-weight:700;letter-spacing:-.02em}#ttl span{font-size:13px;font-weight:400;color:var(--mute);margin-left:8px;letter-spacing:0}
 header{display:flex;flex:none;padding:0 12px;gap:2px;border-bottom:1px solid var(--line)}header button{flex:1;text-align:center;color:var(--mute);font-size:15px;padding:12px 0 11px;position:relative}header button[aria-pressed=true]{color:var(--ink);font-weight:600}header button[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:-1px;width:28px;margin-left:-14px;height:2px;background:var(--acc);border-radius:2px}
-#map{height:40%;flex:none;background:#EDEAE0;border:0;width:calc(100% - 24px);margin:12px 12px 0;border-radius:16px}
+#map{height:40%;flex:none;background:#EEF0F1;border:0;overflow:hidden;position:relative;width:calc(100% - 24px);margin:12px 12px 0;border-radius:16px}
 nav{display:flex;flex:none;gap:6px;padding:12px 12px 0;overflow-x:auto}nav button{flex:1;text-align:center;padding:8px 10px;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:99px;background:var(--card);white-space:nowrap}
 nav button[aria-pressed=true]{color:#fff;background:var(--c);border-color:var(--c);font-weight:600}
 #list{overflow:auto;flex:1;padding:20px 20px 40px}
 .stop{display:flex;align-items:center;gap:14px;width:100%;min-height:40px}
 .num{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center;flex:none}.num.s{background:var(--bg);border:2px solid var(--c);width:14px;height:14px;margin:0 6px}
-.tx{flex:1;min-width:0}.tx b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.01em}.tx span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.tx{flex:1;min-width:0}.tx b{display:block;font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.01em}.tx span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
 .stop img{width:104px;height:78px;object-fit:cover;border-radius:12px;flex:none}
 .go{display:flex;align-items:center;gap:14px;flex:1;min-width:0}.gm{color:var(--mute);font-size:12.5px;text-align:center;flex:none;text-underline-offset:3px;text-decoration-color:var(--line)}.gm img{display:block;margin-bottom:4px}
 .leg{margin-left:12px;border-left:2px solid var(--line);padding:10px 0 10px 27px;color:var(--mute);font-size:13.5px;min-height:22px}.leg.d{border-left-style:dotted}
-.day{display:block;width:100%;margin-bottom:28px}.day b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}.day b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:2px}
+.day{display:block;width:100%;margin-bottom:28px}.day b{display:block;font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}.day b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:2px}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}.ph div{min-width:0;font-size:13px;line-height:1.35;color:var(--mute)}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:6px}
 details{margin-top:28px;font-size:12px;line-height:1.7;color:var(--mute)}details a{color:inherit}
-[hidden]{display:none!important}h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:4px 0 8px;line-height:1.4;letter-spacing:-.01em}.note{color:var(--mute);font-size:13.5px;line-height:1.6;margin:0 0 18px}
+[hidden]{display:none!important}h2{font-size:21px;font-weight:600;margin:4px 0 8px;line-height:1.4;letter-spacing:-.01em}.note{color:var(--mute);font-size:13.5px;line-height:1.6;margin:0 0 18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}.card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.card h3{margin:0;font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}.meta{color:var(--mute);font-size:13.5px;margin:4px 0 12px}.price{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 12px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.price small{display:block;margin-top:3px;font-family:Pretendard,-apple-system,sans-serif;font-size:13.5px;font-weight:400;color:var(--mute);letter-spacing:0}
+.card h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}.meta{color:var(--mute);font-size:13.5px;margin:4px 0 12px}.price{font-size:26px;font-weight:600;margin:0 0 12px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.price small{display:block;margin-top:3px;font-size:13.5px;font-weight:400;color:var(--mute);letter-spacing:0}
 .card p{margin:0 0 4px;font-size:15px;line-height:1.6}.card p.bad{color:var(--mute)}.row{display:flex;gap:8px;margin-top:16px}.btn{flex:1;text-align:center;padding:12px 6px;border-radius:10px;font-size:15px;font-weight:600;background:transparent;border:1px solid var(--line);color:var(--ink);text-decoration:none}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
 .seg{display:flex;gap:6px;margin:0 0 16px}.seg button{flex:1;text-align:center;padding:9px 4px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--mute);white-space:nowrap}.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
 .loc{margin:0 0 12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px;line-height:1.5}.loc dt{color:var(--mute)}.loc dd{margin:0}.over{color:#B04A2F}.in{color:var(--ok)}
 textarea{display:block;width:100%;font:inherit;color:inherit;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;resize:vertical;background:var(--card)}textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 @media(min-width:800px){#app{display:grid;grid-template:auto auto auto 1fr/440px 1fr}#map{grid-area:1/2/5/3;height:calc(100% - 24px);width:calc(100% - 12px);margin:12px 12px 12px 0}#app.nomap{display:flex}#app.nomap #list>*{max-width:640px}}
-</style></head><body><div id="app"><div id="ttl">가오슝<span>3월 4일 – 7일 · 3박 4일</span></div><header></header><iframe id="map" title="구글지도"></iframe><nav></nav><div id="list"></div></div>
-<script src="trip.js?14"></script><script src="credits.js?7"></script><script>
+#map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}#map.r iframe{top:-104px;height:calc(100% + 104px)}
+</style></head><body><div id="app"><div id="ttl">가오슝<span>3월 4일 – 7일 · 3박 4일</span></div><header></header><div id="map"><iframe title="구글지도"></iframe></div><nav></nav><div id="list"></div></div>
+<script src="trip.js?15"></script><script src="credits.js?7"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels[0],BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];
 function apply(){Object.assign(P.hotel,{google:hotel().google,at:hotel().at});TRIP.days.forEach((d,i)=>Object.assign(d,BASE[i]));TRIP.choices.forEach(c=>{const o=opt(c);if(o.stops)Object.assign(TRIP.days[o.day],{stops:o.stops,map:o.map})})}apply();
-const E=encodeURIComponent,G=k=>E(P[k]?P[k].google:k),frame=q=>$('#map').contentWindow.location.replace('https://www.google.com/maps?output=embed&hl=ko&'+q);
+const E=encodeURIComponent,G=k=>E(P[k]?P[k].google:k),frame=q=>$('#map iframe').contentWindow.location.replace('https://www.google.com/maps?output=embed&hl=ko&'+q);
 const route=(ks,w)=>frame(`dirflg=${w?'w':'d'}&saddr=${G(ks[0])}&daddr=${ks.slice(1).map(G).join('+to:')}`);
 const dist=(a,b)=>Math.hypot((a[0]-b[0])*111000,(a[1]-b[1])*102500),r5=m=>Math.max(5,Math.ceil(m/5)*5);
 // 대중교통 어림: 가까운 역까지 걷기 + 기다림 4분 + 역 하나에 2.5분 + 갈아타면 6분 + 내려서 더 가는 시간
@@ -48,20 +49,20 @@ const legs=d=>d.stops.slice(1).map((s,i)=>leg(d.stops[i][1],s[1],s[2]));
 const nums=d=>{let n=0,m={};d.stops.forEach(s=>{if(!base(s[1])&&!m[s[1]])m[s[1]]=++n});return m};
 const img=k=>P[k].photo?`<img alt="" src="photos/${P[k].photo}.jpg">`:'';
 function show(i,keep){cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const ds=i?[TRIP.days[i-1]]:TRIP.days;
- if(!keep)i?route(ds[0].map||ds[0].stops.map(s=>s[1]),ds[0].walk):route(TRIP.map.filter(k=>base(k)||TRIP.days.some(d=>d.stops.some(s=>s[1]===k))));
+ if(!keep){$('#map').className=i||1?'r':'';i?route(ds[0].map||ds[0].stops.map(s=>s[1]),ds[0].walk):route(TRIP.map.filter(k=>base(k)||TRIP.days.some(d=>d.stops.some(s=>s[1]===k))))}
  const y=keep?list.scrollTop:0;
- if(!i){list.innerHTML=TRIP.days.map((d,j)=>`<button class="day" data-d="${j+1}" style="--c:${d.color}"><b>${d.date} · ${d.area}</b><div class="ph">${Object.keys(nums(d)).map(k=>`<div>${img(k)}${P[k].name}</div>`).join('')}</div></button>`).join('')+'<details><summary>사진 출처</summary>'+CREDITS.map(c=>`<div><a href="${c.url}">${c.by}</a> ${c.lic}</div>`).join('')+'</details>';
+ if(!i){list.innerHTML=TRIP.days.map((d,j)=>`<button class="day" data-d="${j+1}" style="--c:var(--acc)"><b>${d.date} · ${d.area}</b><div class="ph">${Object.keys(nums(d)).map(k=>`<div>${img(k)}${P[k].name}</div>`).join('')}</div></button>`).join('')+'<details><summary>사진 출처</summary>'+CREDITS.map(c=>`<div><a href="${c.url}">${c.by}</a> ${c.lic}</div>`).join('')+'</details>';
   list.querySelectorAll('.day').forEach(b=>b.onclick=()=>show(+b.dataset.d))}
  else{const d=ds[0],m=nums(d),ls=legs(d),air=x=>`<div class="stop"><div class="num s"></div><div class="tx"><b>${x[1]}</b><span>${x[0]}${x[2]?' · '+x[2]:''}</span></div></div>`;let h='';
   (d.before||[]).forEach((x,j,a)=>h+=air(x)+`<div class="leg d">${j===a.length-1?'비행기':''}</div>`);
   d.stops.forEach(([t,k,,n],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}</b><span>${t}${n?' · '+n:''}</span></div></button><a class="gm" target="_blank" rel="noopener" href="${j?`https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${G(d.stops[j-1][1])}&destination=${G(k)}`:`https://www.google.com/maps/search/?api=1&query=${G(k)}`}">${img(k)}길찾기</a></div>`});
   (d.after||[]).forEach((x,j)=>h+=`<div class="leg d">${j?'비행기':''}</div>`+air(x));
-  list.innerHTML=`<div style="--c:${d.color}">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>frame('z=16&q='+G(b.dataset.k)))}
+  list.innerHTML=`<div style="--c:var(--acc)">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('#map').className='';frame('z=16&q='+G(b.dataset.k))})}
  list.scrollTop=y}
-['전체',...TRIP.days.map(d=>d.date)].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.style.setProperty('--c',i?TRIP.days[i-1].color:'#1F1E1D');b.onclick=()=>{history.replaceState(null,'','#'+i);show(i)};nav.append(b)});
+['전체',...TRIP.days.map(d=>d.date)].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.style.setProperty('--c','var(--acc)');b.onclick=()=>{history.replaceState(null,'','#'+i);show(i)};nav.append(b)});
 
 const hm=m=>{m=r5(m);return (m>=60?Math.floor(m/60)+'시간 ':'')+(m%60?m%60+'분':'')};
-function hotels(){frame('z=14&q='+E(hotel().google));const by=S.sort||'rec',hs=[...TRIP.hotels];if(by==='price')hs.sort((a,b)=>a.price-b.price);if(by==='move')hs.sort((a,b)=>total(a)-total(b));
+function hotels(){$('#map').className='';frame('z=14&q='+E(hotel().google));const by=S.sort||'rec',hs=[...TRIP.hotels];if(by==='price')hs.sort((a,b)=>a.price-b.price);if(by==='move')hs.sort((a,b)=>total(a)-total(b));
  list.innerHTML=`<h2>4인 3박 총액 (트윈룸 2개)</h2><p class="note">세금 포함, 아고다 ${TRIP.checked} 기준. 예산 ${TRIP.budget/10000}만원.<br>이동은 일정대로 다닐 때 나흘 동안 호텔을 오가는 시간이에요(지하철 · 버스, 어림).</p><div class="seg">${[['rec','추천순'],['price','싼 순'],['move','이동 짧은 순']].map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===by}">${n}</button>`).join('')}</div>`+hs.map(x=>{const k=near(x.at)[0],over=x.price-TRIP.budget;return `<div class="card ${x===hotel()?'on':''}"><h3>${x.name}</h3><div class="meta">${x.star}성급 · 평점 ${x.score} · ${x.room}</div><div class="price">${x.price.toLocaleString('ko-KR')}원<small>${x.bf?'조식 포함':'조식 없음'} · <span class="${over>0?'over':'in'}">${over>0?`예산보다 ${Math.max(1,Math.round(over/10000))}만원 넘어요`:'예산 안'}</span></small></div><dl class="loc"><dt>역</dt><dd>${ST[k].name} 도보 ${walk(x.at)}분</dd><dt>공항</dt><dd>지하철 약 ${r5(go1(x.at,'airport').min)}분 · ${k[0]==='R'?'갈아타지 않아요':'한 번 갈아타요'}</dd><dt>이동</dt><dd>나흘 동안 약 ${hm(total(x))}</dd></dl><p>${x.good}</p><p class="bad">${x.bad}</p><p class="bad">${x.cancel}</p><div class="row"><button class="btn ${x===hotel()?'p':''}" data-h="${x.id}">${x===hotel()?(S.hotel?'고른 호텔':'추천 호텔'):'이 호텔 고르기'}</button><a class="btn" target="_blank" rel="noopener" href="${x.link}">사진 · 예약</a></div></div>`}).join('');
  list.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.sort=b.dataset.s;save();hotels();list.scrollTop=0});
  list.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{S.hotel=b.dataset.h;save();apply();const y=list.scrollTop;hotels();list.scrollTop=y})}

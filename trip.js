@@ -23,10 +23,10 @@ const TRIP = {
   map: ["airport","hotel","sanfeng","pier","cijin","lotus","airport"],
   ferry: { city: [22.61989, 120.27001], island: [22.61391, 120.26976] },
   days: [
-    { date: "3/4 목", area: "시내 · 삼봉궁 · 야시장", color: "#C96442",
-      map: ["airport","hotel","sanfeng","dome","liuhe"],
+    { date: "3/4 목", area: "시내 · 야시장 · 유람선", color: "#C96442",
+      map: ["airport","hotel","sanfeng","dome","liuhe","love"],
       before: [["08:30", "김포공항"], ["11:00", "김포 출발", "제주항공 7C6121"]],
-      stops: [["13:15","airport"], ["15:00","hotel","","짐 풀고 쉬어요"], ["17:00","sanfeng"], ["18:15","dome","도보"], ["18:45","liuhe","도보","저녁은 야시장에서"], ["20:30","hotel"]] },
+      stops: [["13:15","airport"], ["15:00","hotel","","짐 풀고 쉬어요"], ["17:00","sanfeng"], ["18:15","dome","도보"], ["18:45","liuhe","도보","저녁은 야시장에서"], ["20:15","love","지하철 + 도보 약 20분","강에서 보는 야경 · 20분쯤 타요"], ["21:15","hotel"]] },
     { date: "3/5 금", area: "보얼예술특구 · 치진섬 노을", color: "#3D6B8C", walk: true,
       map: ["pier","bridge","consulate","鼓山輪渡站","cijin","lighthouse","church"],
       stops: [["10:00","hotel"], ["10:45","pier"], ["12:00","bridge","도보","이 근처에서 점심"], ["14:00","consulate","경전철 + 도보 약 25분"], ["15:45","cijin","도보 + 배 약 25분"], ["16:00","lighthouse","도보"], ["17:15","church","도보","해변에서 노을 · 저녁은 섬에서"], ["19:30","hotel"]] },
