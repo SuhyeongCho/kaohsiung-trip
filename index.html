@@ -10,7 +10,7 @@ header{display:flex;flex:none;padding:0 12px;background:var(--card);gap:2px;bord
 #map{height:40%;flex:none;background:#EEF0F1;border:0;overflow:hidden;position:relative;z-index:0;width:calc(100% - 24px);margin:12px 12px 0;border-radius:16px}
 nav{display:flex;flex:none;gap:6px;padding:12px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:1;text-align:center;padding:8px 10px;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:99px;background:var(--card);white-space:nowrap}
 nav button[aria-pressed=true]{color:#fff;background:var(--c);border-color:var(--c);font-weight:600}
-#list{overflow:auto;flex:1;padding:20px 20px 40px}
+#list{overflow:auto;flex:1;padding:0 20px 40px;position:relative}section{padding:20px 0 28px}section+section{border-top:1px solid var(--line)}.dh{font-size:22px;font-weight:800;margin:0 0 16px;letter-spacing:-.02em}.dh small{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}section~h2{margin-top:24px}#list>h2:first-child{margin-top:20px}
 .stop{display:flex;align-items:flex-start;gap:14px;width:100%;min-height:40px;position:relative;padding-bottom:6px}.stop::after{content:"";position:absolute;left:12px;top:30px;bottom:0;width:2px;background:var(--line)}.stop:last-child::after{display:none}
 .num{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center;flex:none}.num.s{background:var(--card);border:2px solid var(--c);width:14px;height:14px;margin:6px 6px 0}
 .tx{flex:1;min-width:0}.tx b{display:block;font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.01em}.tx span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
@@ -34,7 +34,7 @@ textarea{display:block;width:100%;font:inherit;color:inherit;padding:14px;border
 .pin.l{flex-direction:row-reverse;transform:translate(-100%,-50%)}.pin.l i{margin-left:0;margin-right:-14px}
 .pin span{font-size:13px;font-weight:700;color:var(--ink);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
 </style></head><body><div id="app"><div id="ttl">가오슝 가족 여행<span>3월 4일 – 7일 · 3박 4일</span></div><header></header><div id="map"></div><nav></nav><div id="list"></div></div>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?26"></script><script src="credits.js?7"></script><script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?27"></script><script src="credits.js?7"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels.find(x=>x.id===TRIP.draft)||TRIP.hotels[0],draft=()=>hotel().id===TRIP.draft,BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];
@@ -63,18 +63,20 @@ const total=h=>BASE.reduce((n,d)=>n+d.stops.reduce((m,s,i)=>m+(i&&!s[2]?go1(h.at
 const legs=d=>d.stops.slice(1).map((s,i)=>leg(d.stops[i][1],s[1],s[2]));
 const nums=d=>{let n=0,m={};d.stops.forEach(s=>{if(!base(s[1])&&!m[s[1]])m[s[1]]=++n});return m};
 const img=k=>P[k].photo?`<img alt="" src="photos/${P[k].photo}.jpg">`:'';
-function show(i,keep){cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const ds=i?[TRIP.days[i-1]]:TRIP.days;
- $('#map').hidden=!i;app.classList.toggle('nomap',!i);
- const y=keep?list.scrollTop:0;
- if(!i){list.innerHTML=TRIP.days.map((d,j)=>`<button class="day" data-d="${j+1}" style="--c:var(--acc)"><b>${d.date} · ${d.area}</b><div class="ph">${Object.keys(nums(d)).map(k=>`<div>${img(k)}${P[k].name}</div>`).join('')}</div></button>`).join('')+`<h2>미리 할 일</h2><div class="todo">${TRIP.todo.map((x,j)=>`<label><input type="checkbox" data-t="${j}" ${(S.todo||[])[j]?'checked':''}>${x}</label>`).join('')}</div>`+'<details><summary>사진 출처</summary>'+CREDITS.map(c=>`<div><a href="${c.url}">${c.by}</a> ${c.lic}</div>`).join('')+'</details>';
-  list.querySelectorAll('.day').forEach(b=>b.onclick=()=>show(+b.dataset.d));list.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{(S.todo=S.todo||[])[c.dataset.t]=c.checked;save()})}
- else{const d=ds[0],m=nums(d),ls=legs(d),air=x=>`<div class="stop"><div class="num s"></div><div class="tx"><b>${x[1]}</b><span>${x[0]}${x[2]?' · '+x[2]:''}</span></div></div>`;let h='';
-  (d.before||[]).forEach((x,j,a)=>h+=air(x)+`<div class="leg d">${j===a.length-1?'비행기':''}</div>`);
-  d.stops.forEach(([t,k,,n],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}${k==='hotel'?`<em>${draft()?'가안 · ':''}${hotel().name}</em>`:''}</b><span>${t}${n?' · '+n:''}</span></div></button><a class="gm" target="_blank" rel="noopener" href="${j?`https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${G(d.stops[j-1][1])}&destination=${G(k)}`:`https://www.google.com/maps/search/?api=1&query=${G(k)}`}">${img(k)}길찾기</a></div>`});
-  (d.after||[]).forEach((x,j)=>h+=`<div class="leg d">${j?'비행기':''}</div>`+air(x));
-  list.innerHTML=`<div style="--c:var(--acc)">${h}</div>`;list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{pick(b.dataset.k);if(GM){M.panTo(ll(P[b.dataset.k].at));M.setZoom(16)}});if(!keep)drawDay(d)}
- list.scrollTop=y}
-['전체',...TRIP.days.map(d=>d.date)].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.style.setProperty('--c','var(--acc)');b.onclick=()=>{history.replaceState(null,'','#'+i);show(i)};nav.append(b)});
+// 일정은 나흘을 한 화면에 이어 붙인다. 날짜 버튼은 그 날로 스크롤하고, 스크롤 위치에 따라 버튼과 지도가 따라 바뀐다
+function dayHtml(d){const m=nums(d),ls=legs(d),air=x=>`<div class="stop"><div class="num s"></div><div class="tx"><b>${x[1]}</b><span>${x[0]}${x[2]?' · '+x[2]:''}</span></div></div>`;let h='';
+ (d.before||[]).forEach((x,j,a)=>h+=air(x)+`<div class="leg d">${j===a.length-1?'비행기':''}</div>`);
+ d.stops.forEach(([t,k,,n],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}${k==='hotel'?`<em>${draft()?'가안 · ':''}${hotel().name}</em>`:''}</b><span>${t}${n?' · '+n:''}</span></div></button><a class="gm" target="_blank" rel="noopener" href="${j?`https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${G(d.stops[j-1][1])}&destination=${G(k)}`:`https://www.google.com/maps/search/?api=1&query=${G(k)}`}">${img(k)}길찾기</a></div>`});
+ (d.after||[]).forEach((x,j)=>h+=`<div class="leg d">${j?'비행기':''}</div>`+air(x));return h}
+const secs=()=>[...list.querySelectorAll('section')];
+function setDay(i){if(i===cur)return;cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j+1===i));history.replaceState(null,'','#'+i);drawDay(TRIP.days[i-1])}
+function show(i){cur=0;
+ list.innerHTML=TRIP.days.map((d,j)=>`<section data-d="${j+1}" style="--c:var(--acc)"><h2 class="dh">${d.date}<small>${d.area}</small></h2><div>${dayHtml(d)}</div></section>`).join('')+`<h2>미리 할 일</h2><div class="todo">${TRIP.todo.map((x,j)=>`<label><input type="checkbox" data-t="${j}" ${(S.todo||[])[j]?'checked':''}>${x}</label>`).join('')}</div>`+'<details><summary>사진 출처</summary>'+CREDITS.map(c=>`<div><a href="${c.url}">${c.by}</a> ${c.lic}</div>`).join('')+'</details>';
+ list.querySelectorAll('[data-t]').forEach(c=>c.onchange=()=>{(S.todo=S.todo||[])[c.dataset.t]=c.checked;save()});
+ list.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{setDay(+b.closest('section').dataset.d);pick(b.dataset.k);if(GM){M.panTo(ll(P[b.dataset.k].at));M.setZoom(16)}});
+ i=Math.max(1,i||1);list.scrollTop=i>1?secs()[i-1].offsetTop:0;setDay(i)}
+let spyT;list.addEventListener('scroll',()=>{if(tab!=='plan')return;clearTimeout(spyT);spyT=setTimeout(()=>{const y=list.scrollTop+90,s=secs();let n=1;s.forEach((e,j)=>{if(e.offsetTop<=y)n=j+1});if(list.scrollTop+list.clientHeight>=list.scrollHeight-4&&s[s.length-1].offsetTop<list.scrollTop+list.clientHeight-120)n=Math.max(n,s.length);setDay(n)},90)},{passive:true});
+TRIP.days.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d.date;b.style.setProperty('--c','var(--acc)');b.onclick=()=>list.scrollTo({top:secs()[i].offsetTop,behavior:'smooth'});nav.append(b)});
 
 const hm=m=>{m=r5(m);return (m>=60?Math.floor(m/60)+'시간 ':'')+(m%60?m%60+'분':'')};
 function hotels(){clear();TRIP.hotels.forEach(x=>x===hotel()||pin(x.at,'','','o'));pin(hotel().at,'',hotel().name+(draft()?' (가안)':''),'s');if(GM){M.setCenter(ll(hotel().at));M.setZoom(14)}const by=S.sort||'rec',hs=[...TRIP.hotels];if(by==='price')hs.sort((a,b)=>a.price-b.price);if(by==='move')hs.sort((a,b)=>total(a)-total(b));
@@ -87,7 +89,7 @@ function talk(){list.innerHTML=`<h2>의견 보내기</h2><p class="note">보내�
  $('#post').onclick=async()=>{const m=$('#msg').value.trim(),text=[`가오슝 여행 의견${S.who?' · '+S.who:''}`,...(m?[m,'']:[]),...mine()].join('\n');
   try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);res.textContent='복사했어요. 카톡에 붙여넣어 보내 주세요'}}catch(e){}}}
 const TABS=[['hotel','호텔'],['plan','일정'],['talk','의견']],head=$('header'),VIEW={hotel:hotels,talk};
-function go(t,day){tab=t;[...head.children].forEach((b,i)=>b.setAttribute('aria-pressed',TABS[i][0]===t));const nm=t==='talk';nav.hidden=t!=='plan';$('#map').hidden=nm;app.classList.toggle('nomap',nm);list.scrollTop=0;history.replaceState(null,'','#'+(t==='plan'?day||0:t));t==='plan'?show(day||0):VIEW[t]()}
+function go(t,day){tab=t;[...head.children].forEach((b,i)=>b.setAttribute('aria-pressed',TABS[i][0]===t));const nm=t==='talk';nav.hidden=t!=='plan';$('#map').hidden=nm;app.classList.toggle('nomap',nm);list.scrollTop=0;if(t!=='plan')history.replaceState(null,'','#'+t);t==='plan'?show(day||1):VIEW[t]()}
 TABS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(k);head.append(b)});
 const H=location.hash.slice(1);go(H==='plan'||/^[0-4]$/.test(H)?'plan':VIEW[H]?H:'hotel',+H||0);
 </script></body></html>
