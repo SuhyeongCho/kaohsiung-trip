@@ -88,5 +88,6 @@ const TRIP = {
     { id: "tai", name: "타이 어반 리조트", star: 5, score: 9.2, price: 2364510, bf: true, room: "50㎡ · 더블침대 2개", cancel: "3/1 전 무료 취소", good: "방이 가장 넓어요. 옥외 수영장이 있어요", bad: "가장 비싸요. 조식을 빼면 1,616,748원이에요",
       google: "承億酒店 TAI Urban Resort 高雄", at: [22.60935, 120.30219], link: "https://www.agoda.com/ko-kr/h34124512/hotel/kaohsiung-tw.html?checkIn=2027-03-04&los=3&rooms=2&adults=4&children=0&currency=KRW" }
   ],
-  choices: []
+  choices: [],
+  todo: ["호텔 예약", "공항에서 교통카드(이카통) 사기", "여권 유효기간 6개월 이상인지 보기", "2/26부터 대만 온라인 입국신고"]
 };
