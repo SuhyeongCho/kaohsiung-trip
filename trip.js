@@ -61,12 +61,10 @@ const TRIP = {
     lotus: ["R15", 20, "버스 + 지하철"], ruifeng: ["R14", 5, "지하철"], sanfeng: ["R11", 10, "지하철"], consulate: ["O1", 15, "지하철 + 도보"]
   },
   // 가격: 4인 총액, 트윈룸 2개 · 3박 · 세금 포함 · 무료 취소 (아고다 checked 날짜에 본 값). 순서가 추천순
-  checked: "1/1", budget: 1200000, draft: "kindness", // 가안: 두 곳 중 먼저 꼽은 곳
+  checked: "1/1", budget: 1200000, draft: "", // 호텔은 카인드니스로 정함(예약 전)
   hotels: [
     { id: "kindness", name: "카인드니스 호텔 치서안", star: 3, score: 9.1, price: 1038366, bf: true, room: "30㎡ · 더블침대 1개(슈페리어 더블)", cancel: "3/2 전 무료 취소", good: "평점이 가장 높아요. 조식에 오후 간식 · 야식까지 줘요. 미려도역과 류허 야시장을 걸어서 가요", bad: "트윈룸(24㎡)은 이 날짜에 아고다에서 매진이에요. 남은 방은 둘이 한 침대를 써야 해요",
-      google: "同愛街30號 高雄 新興區", at: [22.6356191, 120.3006612], link: "https://www.agoda.com/ko-kr/kindness-hotel-qixian/hotel/kaohsiung-tw.html?checkIn=2027-03-04&los=3&rooms=2&adults=4&children=0&currency=KRW" },
-    { id: "cloud", name: "더 클라우드 호텔", star: 3, score: 8.4, price: 1125276, bf: true, room: "26㎡ · 더블침대 2개(패밀리룸)", cancel: "3/1 전 무료 취소", good: "미려도역과 류허 야시장 바로 옆이에요. 패밀리룸은 방마다 침대가 2개라 각자 침대를 써요. 옥상에 세탁기가 있어요", bad: "트윈룸(16㎡)은 이 날짜에 아고다에서 매진이에요. 더블룸(15㎡ · 침대 1개) 2개로 하면 754,530원이에요",
-      google: "民主路18號 高雄 新興區", at: [22.6332584, 120.3001245], link: "https://www.agoda.com/ko-kr/the-cloud-hotel/hotel/kaohsiung-tw.html?checkIn=2027-03-04&los=3&rooms=2&adults=4&children=0&currency=KRW" }
+      google: "同愛街30號 高雄 新興區", at: [22.6356191, 120.3006612], link: "https://www.agoda.com/ko-kr/kindness-hotel-qixian/hotel/kaohsiung-tw.html?checkIn=2027-03-04&los=3&rooms=2&adults=4&children=0&currency=KRW" }
   ],
   choices: [],
   todo: ["호텔 예약", "공항에서 교통카드(이카통) 사기", "여권 유효기간 6개월 이상인지 보기", "2/26부터 대만 온라인 입국신고"]
