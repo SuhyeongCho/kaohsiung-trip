@@ -34,7 +34,7 @@ textarea{display:block;width:100%;font:inherit;color:inherit;padding:14px;border
 .pin.l{flex-direction:row-reverse;transform:translate(-100%,-50%)}.pin.l i{margin-left:0;margin-right:-14px}
 .pin span{font-size:13px;font-weight:700;color:var(--ink);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
 </style></head><body><div id="app"><div id="ttl">가오슝 가족 여행<span>3월 4일 – 7일 · 3박 4일</span></div><div id="map"></div><nav></nav><div id="pager"><div class="pane" id="list"></div></div></div>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?33"></script><script src="credits.js?7"></script><script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6mg-TdQ6bKVG0MrUDU0EbARteIStKsy8&language=ko&region=KR&v=weekly"></script><script src="trip.js?34"></script><script src="credits.js?7"></script><script>
 const P=TRIP.places,ST=TRIP.stations,$=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),base=k=>k==='hotel'||k==='airport',app=$('#app');let cur=0,tab='';
 let S={};try{S=JSON.parse(localStorage.trip||'{}')}catch(e){}
 const save=()=>{try{localStorage.trip=JSON.stringify(S)}catch(e){}},hotel=()=>TRIP.hotels.find(x=>x.id===S.hotel)||TRIP.hotels.find(x=>x.id===TRIP.draft)||TRIP.hotels[0],draft=()=>hotel().id===TRIP.draft,BASE=TRIP.days.map(d=>({stops:d.stops,map:d.map})),opt=c=>c.options[S[c.id]]||c.options[0];
@@ -66,7 +66,7 @@ const img=k=>P[k].photo?`<img alt="" src="photos/${P[k].photo}.jpg">`:'';
 // 일정은 나흘을 한 화면에 이어 붙인다. 날짜 버튼은 그 날로 스크롤하고, 스크롤 위치에 따라 버튼과 지도가 따라 바뀐다
 function dayHtml(d){const m=nums(d),ls=legs(d),air=x=>`<div class="stop"><div class="num s"></div><div class="tx"><b>${x[1]}</b><span>${x[0]}${x[2]?' · '+x[2]:''}</span></div></div>`;let h='';
  (d.before||[]).forEach((x,j,a)=>h+=air(x)+`<div class="leg d">${j===a.length-1?'비행기':''}</div>`);
- d.stops.forEach(([t,k,,n],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}${k==='hotel'?`<em>${draft()?'가안 · ':''}${hotel().name}</em>`:''}</b><span>${t}${n?' · '+n:''}</span></div></button><a class="gm" target="_blank" rel="noopener" href="${j?`https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${G(d.stops[j-1][1])}&destination=${G(k)}`:`https://www.google.com/maps/search/?api=1&query=${G(k)}`}">${img(k)}길찾기</a></div>`});
+ d.stops.forEach(([t,k,,n],j)=>{if(j)h+=`<div class="leg ${ls[j-1].d?'d':''}">${ls[j-1].t}</div>`;h+=`<div class="stop"><button class="go" data-k="${k}"><div class="num ${m[k]?'':'s'}">${m[k]||''}</div><div class="tx"><b>${P[k].name}${k==='hotel'?`<em>${draft()?'가안 · ':''}${hotel().name}</em>`:''}</b><span>${t}${n?' · '+n:''}</span></div></button><a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${G(k)}">${img(k)}구글지도</a></div>`});
  (d.after||[]).forEach((x,j)=>h+=`<div class="leg d">${j?'비행기':''}</div>`+air(x));return h}
 const secs=()=>[...list.querySelectorAll('section')];
 function setDay(i){if(i===cur)return;cur=i;[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j+1===i));if(tab==='plan'){history.replaceState(null,'','#'+i);drawDay(TRIP.days[i-1])}}
